@@ -11,7 +11,16 @@
 # "Undefined instruction for color: <light>" 
 # where <light> is the value of the parameter light.
 #
-
+def car_at_light(light):
+    if light == "red":
+        return "stop"
+    elif light == "green":
+        return "go"
+    elif light == "yellow":
+        return "wait"
+    else:
+        raise ValueError(f"Undefined instruction for color: {light}")
+    
 # 2)
 # Create a function named "safe_subtract" that
 # takes two parameters and returns the result of
@@ -20,7 +29,15 @@
 # it returns None.
 # If there is any other reason why it fails show the problem 
 # 
-
+def safe_substract(a,b):
+    try:
+        return a - b
+    except TypeError:
+        return None
+    except Exception as e:
+        print(f"An unexpected error occurred: {e}")
+        return None
+    
 # 3)
 # Imagine you have a dictionary with the attributes of a person
 # {'name': 'John', 'last_name': 'Doe', 'birth': 1987}
@@ -29,7 +46,25 @@
 # that handles both examples.
 # Name the first function "retrieve_age_eafp" and follow EAFP
 # Name the second function "retrieve_age_lbyl" and follow lbyl
+#
+from datetime import datetime
 
+def retrieve_age_eafp(person_dict):
+    try:
+        birth_year = person_dict["birth"]
+        current_year = datetime.now().year
+        return current_year - birth_year
+    except KeyError:
+        print("Birth year not found for this person.")
+        return None
+    
+def retrieve_age_lbyl(person_dict):
+    if "birth" in person_dict:
+        current_year = datetime.now().year
+        return current_year - person_dict["birth"]
+    else:
+        print("Birth year not found for this person.")
+        return None
 # 4)
 # Imagine you have a file named data.csv. 
 # Create a function called "read_data" that reads the file
