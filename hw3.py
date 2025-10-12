@@ -7,8 +7,8 @@
 # should return "go". If the color is "yellow"
 # the function should return "wait". If the color
 # is anything else, the function should raise
-# an exception with the following message: 
-# "Undefined instruction for color: <light>" 
+# an exception with the following message:
+# "Undefined instruction for color: <light>"
 # where <light> is the value of the parameter light.
 #
 def car_at_light(light):
@@ -20,16 +20,17 @@ def car_at_light(light):
         return "wait"
     else:
         raise ValueError(f"Undefined instruction for color: {light}")
-    
+
+
 # 2)
 # Create a function named "safe_subtract" that
 # takes two parameters and returns the result of
 # the second value subtracted from the first.
-# If the values cannot be subtracted due to its type, 
+# If the values cannot be subtracted due to its type,
 # it returns None.
-# If there is any other reason why it fails show the problem 
-# 
-def safe_substract(a,b):
+# If there is any other reason why it fails show the problem
+#
+def safe_substract(a, b):
     try:
         return a - b
     except TypeError:
@@ -37,7 +38,8 @@ def safe_substract(a,b):
     except Exception as e:
         print(f"An unexpected error occurred: {e}")
         return None
-    
+
+
 # 3)
 # Imagine you have a dictionary with the attributes of a person
 # {'name': 'John', 'last_name': 'Doe', 'birth': 1987}
@@ -49,6 +51,7 @@ def safe_substract(a,b):
 #
 from datetime import datetime
 
+
 def retrieve_age_eafp(person_dict):
     try:
         birth_year = person_dict["birth"]
@@ -57,7 +60,8 @@ def retrieve_age_eafp(person_dict):
     except KeyError:
         print("Birth year not found for this person.")
         return None
-    
+
+
 def retrieve_age_lbyl(person_dict):
     if "birth" in person_dict:
         current_year = datetime.now().year
@@ -65,12 +69,15 @@ def retrieve_age_lbyl(person_dict):
     else:
         print("Birth year not found for this person.")
         return None
+
+
 # 4)
-# Imagine you have a file named data.csv. 
+# Imagine you have a file named data.csv.
 # Create a function called "read_data" that reads the file
-# making sure to use to handle the fact 
-# that it might not exist. 
+# making sure to use to handle the fact
+# that it might not exist.
 #
+
 
 def read_data():
     try:
@@ -82,29 +89,27 @@ def read_data():
         return None
 
 
-# 5) Squash some bugs! 
-# Find the possible logical errors (bugs) 
+# 5) Squash some bugs!
+# Find the possible logical errors (bugs)
 # in the code blocks below. Comment in each of them
 # which logical errors did you find and correct them
 ### (a)
 total_double_sum = 0
 for elem in [10, 5, 2]:
     double = elem * 2
-    total_double_sum += elem
+    total_double_sum += double  # bug: was += elem
 
 ### (b)
-strings = ''
-for string in ['I', 'am', 'Groot']:
-    strings = string+"_"+string
+strings = ""
+for string in ["I", "am", "Groot"]:
+    strings = string + "_" + string
 
 ### (c) Careful!
-j=10
+j = 10
 while j > 0:
-   j += 1
+    j += 1
 
 ### (d)
 productory = 0
 for elem in [1, 5, 25]:
     productory *= elem
-
-
