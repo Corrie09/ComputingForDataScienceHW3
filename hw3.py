@@ -100,9 +100,11 @@ for elem in [10, 5, 2]:
     total_double_sum += double  # bug: was += elem
 
 ### (b)
-strings = ""
-for string in ["I", "am", "Groot"]:
-    strings = string + "_" + string
+parts = []
+for word in ["I", "am", "Groot"]:
+    parts.append(word)  # bug: was string got overritten with word
+string = "_".join(parts)  # bug: was missing join to create the string
+
 
 ### (c) Careful!
 j = 10
