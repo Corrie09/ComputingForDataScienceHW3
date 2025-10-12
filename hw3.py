@@ -114,6 +114,6 @@ while j > 0:
 
 
 ### (d)
-productory = 0
+productory = 1  # bug: was initialized to 0
 for elem in [1, 5, 25]:
     productory *= elem
