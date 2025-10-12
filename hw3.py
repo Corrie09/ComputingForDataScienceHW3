@@ -72,6 +72,15 @@ def retrieve_age_lbyl(person_dict):
 # that it might not exist. 
 #
 
+def read_data():
+    try:
+        with open("data.csv", "r") as file:
+            data = file.read()
+            return data
+    except FileNotFoundError:
+        print("Error: 'data.csv' not found.")
+        return None
+
 
 # 5) Squash some bugs! 
 # Find the possible logical errors (bugs) 
