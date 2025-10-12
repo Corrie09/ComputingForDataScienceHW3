@@ -106,10 +106,10 @@ assert total_double_sum == 34
 parts = []
 for word in ["I", "am", "Groot"]:
     parts.append(word)  # bug: was string got overritten with word
-string = "_".join(parts)  # bug: was missing join to create the string
+string = " ".join(parts)  # bug: was missing join to create the string
 
 # quick check:
-assert string == "I_am_Groot"
+assert string == "I am Groot"
 
 ### (c) Careful!
 j = 10
