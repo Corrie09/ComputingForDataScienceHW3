@@ -99,12 +99,17 @@ for elem in [10, 5, 2]:
     double = elem * 2
     total_double_sum += double  # bug: was += elem
 
+# quick check:
+assert total_double_sum == 34
+
 ### (b)
 parts = []
 for word in ["I", "am", "Groot"]:
     parts.append(word)  # bug: was string got overritten with word
 string = "_".join(parts)  # bug: was missing join to create the string
 
+# quick check:
+assert string == "I_am_Groot"
 
 ### (c) Careful!
 j = 10
@@ -112,8 +117,13 @@ j = 10
 while j > 0:
     j -= 1  # bug: was j += 1
 
+# quick check:
+assert j == 0
 
 ### (d)
 productory = 1  # bug: was initialized to 0
 for elem in [1, 5, 25]:
     productory *= elem
+
+# quick check:
+assert productory == 125
