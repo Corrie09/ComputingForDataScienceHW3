@@ -108,8 +108,10 @@ string = "_".join(parts)  # bug: was missing join to create the string
 
 ### (c) Careful!
 j = 10
+# FIXED (count down from 10 to 1)
 while j > 0:
-    j += 1
+    j -= 1  # bug: was j += 1
+
 
 ### (d)
 productory = 0
